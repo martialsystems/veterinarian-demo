@@ -40,8 +40,8 @@ business:
   short_name: Maple Hollow                                # short form used inside sentences
   trade: veterinary clinic                            # used in demo notices and the privacy page
   schema_type: VeterinaryCare                         # for Google. Leave as is.
-  phone: (802) 555-0163                               # 10 digits; every call button uses it
-  email: frontdesk@maplehollowvet.example
+  phone: (219) 207-2847                               # 10 digits; every call button uses it
+  email: Sam@martialsys.net
   license: Licensed veterinarians · Fear-free handling # optional footer line, or ""
   disclaimer: "We can't diagnose a pet or give medical advice through this website or the chat helper. If your pet is in distress, call us right away, or go to the nearest emergency animal hospital if we are closed." # optional notice shown above the form and at the bottom of every page, or ""
   disclaimer_label: Please note                      # bold label in front of the notice
