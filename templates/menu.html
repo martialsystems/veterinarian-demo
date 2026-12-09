@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+{% include "_head.html" %}
+<title>{{ menu.title }} | {{ biz.name }}</title>
+<meta name="description" content="{{ menu.get('meta_description') or menu.intro }}">
+<link rel="canonical" href="{{ site.url }}{{ menu_page }}">
+<style>{% include "style.css" %}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+{% include "_header.html" %}
+<main id="main">
+<div class="page-h"><div class="wrap">
+<p class="crumb"><a href="./">Home</a></p>
+<h1>{{ menu.title }}</h1>
+<p>{{ menu.intro }}</p>
+<div class="acts"><a class="btn" href="estimate.html">{{ ui.cta_long }}</a><a class="btn ghost" href="{{ tel }}">Call {{ biz.phone }}</a></div>
+<nav class="mnav" aria-label="Menu sections">{% for sec in menu.sections %}<a href="#{{ sec.id }}">{{ sec.title }}</a>{% endfor %}</nav>
+{% if menu.get('legend') %}<p class="mlegend">{{ menu.legend }}</p>{% endif %}
+</div></div>
+
+{% for sec in menu.sections %}<section class="blk msec{% if loop.index is even %} alt{% endif %}" id="{{ sec.id }}" aria-labelledby="{{ sec.id }}-h"><div class="wrap">
+<div class="msec-grid{% if sec.get('photo') %} has-photo{% endif %}">
+<div><div class="head"><h2 id="{{ sec.id }}-h">{{ sec.title }}</h2>{% if sec.get('note') %}<p>{{ sec.note }}</p>{% endif %}</div>
+<ul class="dishes">
+{% for it in sec["items"] %}<li><h3>{{ it.name }}{% for t in it.tags %}<span class="tag">{{ t }}</span>{% endfor %}</h3><p>{{ it.text }}</p></li>
+{% endfor %}</ul></div>
+{% if sec.get('photo') %}<figure class="photo">{{ img(sec.photo, "half", sec.get("photo_description")) }}</figure>{% endif %}
+</div>
+</div></section>
+{% endfor %}
+{% if menu.get('note') %}<section class="blk" aria-label="Notes"><div class="wrap"><div class="note"><h3>{{ menu.get("note_title") or "Good to know" }}</h3><p>{{ menu.note }}</p></div></div></section>{% endif %}
+{% include "_cta.html" %}
+</main>
+{% include "_footer.html" %}
+</body>
+</html>

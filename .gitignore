@@ -1,0 +1,9 @@
+_site/
+.imgcache/
+.tmp/
+node_modules/
+__pycache__/
+.DS_Store
+.lh/
+*.report.html
+*.report.json

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+{% include "_head.html" %}
+<title>{{ home.search.title }}</title>
+<meta name="description" content="{{ home.search.description }}">
+<link rel="canonical" href="{{ site.url }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ biz.name }}">
+<meta property="og:description" content="{{ home.search.share_text }}">
+<meta property="og:url" content="{{ site.url }}">
+<meta property="og:image" content="{{ site.url }}{{ hero.og }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" type="image/avif" imagesrcset="{{ hero.avif }}" imagesizes="{{ hero.sizes }}" fetchpriority="high">
+<script type="application/ld+json">{{ ld_json }}</script>
+<style>{% include "style.css" %}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+{% include "_header.html" %}
+<main id="main">
+
+<section class="hero{% if home.hero.layout|default('split') == 'overlay' %} overlay{% endif %}" aria-labelledby="h1"><div class="wrap">
+<div class="hero-copy">
+<p class="eyebrow">{{ home.hero.eyebrow }}</p>
+<h1 id="h1">{{ home.hero.headline }}</h1>
+<p class="lede">{{ home.hero.intro }}</p>
+<div class="acts"><a class="btn" href="estimate.html">{{ ui.cta_long }}</a><a class="btn ghost" href="{{ tel }}">Call {{ biz.phone }}</a>{% if menu_page %}<a class="btn ghost" href="{{ menu_page }}">{{ menu.button }}</a>{% endif %}</div>
+{% if home.hero.highlights %}<ul class="proof">{% for x in home.hero.highlights %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+</div>
+<figure class="hero-img">{{ hero.html }}{% if home.hero.photo_caption %}<figcaption>{{ home.hero.photo_caption }}</figcaption>{% endif %}</figure>
+</div></section>
+
+{% if home.at_a_glance %}<section class="strip" aria-label="At a glance"><div class="wrap"><ul>
+{% for g in home.at_a_glance %}<li><b>{{ g.title }}</b> <span>{{ g.detail }}</span></li>
+{% endfor %}</ul></div></section>{% endif %}
+
+<section class="blk" id="services" aria-labelledby="svc-h"><div class="wrap">
+<div class="head"><p class="kicker">{{ ui.nav_services }}</p><h2 id="svc-h">{{ ui.services_heading }}</h2><p>{{ home.services.intro }}</p></div>
+<div class="svc">
+{% for s in services %}<article class="card" id="{{ s.id }}">{{ img(s.photo, "card", s.photo_description) }}<div><h3>{{ s.title }}</h3>{{ s.text | para }}</div></article>
+{% endfor %}{% set lc = home.services.last_card %}{% if lc and lc.title %}<article class="card plain"><div><h3>{{ lc.title }}</h3><p>{{ lc.text }}</p><a class="more" href="estimate.html">{{ lc.button or ui.cta_long }} {{ arrow }}</a></div></article>{% endif %}
+</div>
+</div></section>
+
+<section class="call-band" aria-labelledby="sb-h"><div class="wrap">
+<div class="sb-img">{{ img(home.band.photo, "half", home.band.photo_description) }}</div>
+<div class="sb-copy"><p class="kicker">{{ home.band.label }}</p><h2 id="sb-h">{{ home.band.headline }}</h2><p>{{ home.band.text }}</p><div class="acts"><a class="btn light" href="{{ tel }}">Call {{ biz.phone }}</a><a class="btn outline" href="{{ feature_page }}">{{ home.band.button }}</a></div></div>
+</div></section>
+
+<section class="blk" id="why" aria-labelledby="why-h"><div class="wrap two">
+<div class="head"><p class="kicker">{{ home.why.label }}</p><h2 id="why-h">{{ home.why.headline }}</h2><p>{{ home.why.text }}</p></div>
+<ul class="why">
+{% for w in home.why.points %}<li><h3>{{ w.title }}</h3><p>{{ w.text }}</p></li>
+{% endfor %}</ul>
+</div></section>
+
+<section class="blk alt" id="process" aria-labelledby="proc-h"><div class="wrap">
+<div class="head"><p class="kicker">{{ ui.nav_process }}</p><h2 id="proc-h">{{ home.process.headline }}</h2></div>
+<ol class="steps">
+{% for st in home.process.steps %}<li><h3>{{ st.title }}</h3><p>{{ st.text }}</p></li>
+{% endfor %}</ol>
+</div></section>
+
+<section class="blk" id="reviews" aria-labelledby="rev-h"><div class="wrap">
+<div class="head"><p class="kicker">{{ ui.nav_reviews }}</p><h2 id="rev-h">{{ home.reviews.headline }}</h2>{% if home.reviews.note %}<p class="sample-note">{{ home.reviews.note }}</p>{% endif %}</div>
+<div class="revs">
+{% for r in home.reviews["items"] %}<figure><blockquote><p>“{{ r.quote | unquote }}”</p></blockquote><figcaption>{{ [r.name, r.town, r.job] | select | join(" · ") }}</figcaption></figure>
+{% endfor %}</div>
+</div></section>
+
+<section class="blk alt" id="area" aria-labelledby="area-h"><div class="wrap two">
+<div class="head"><p class="kicker">{{ ui.nav_area }}</p><h2 id="area-h">{{ home.service_area.headline }}</h2><p>{{ home.service_area.text }}</p></div>
+<ul class="towns">{% for t in home.service_area.towns %}<li>{{ t }}</li>{% endfor %}</ul>
+</div></section>
+
+<section class="blk" id="faq" aria-labelledby="faq-h"><div class="wrap two">
+<div class="head"><p class="kicker">{{ ui.nav_faq }}</p><h2 id="faq-h">{{ home.faq.headline }}</h2><p>{{ ui.faq_help }} <a href="{{ tel }}">{{ biz.phone }}</a>.</p></div>
+<div class="faq">
+{% for q in home.faq["items"] %}<details><summary>{{ q.question }}</summary><div>{{ q.answer | para }}</div></details>
+{% endfor %}</div>
+</div></section>
+
+{% include "_cta.html" %}
+</main>
+{% include "_footer.html" %}
+</body>
+</html>

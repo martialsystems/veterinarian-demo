@@ -1,0 +1,57 @@
+# Rebuild and publish the site whenever main changes, including saves from Pages CMS.
+name: Build and publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Reuse resized photos from earlier builds
+        uses: actions/cache@v6
+        with:
+          path: .imgcache
+          key: imgcache-${{ hashFiles('photos/**', 'build.py') }}
+          restore-keys: imgcache-
+      - run: pip install -r requirements.txt
+      - run: npm ci
+      - name: Test
+        run: python -m unittest discover tests
+      - name: Build
+        run: python build.py
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,8 @@
+{% if site.demo %}<aside class="demo-bar" aria-label="Demo notice"><div class="wrap"><span class="demo-tag">Demo</span> Concept site for a fictional {{ biz.trade }}. The name, phone numbers, address, reviews and details on this site are made up.</div></aside>
+{% endif %}<header class="site"><div class="wrap">
+<a class="brand" href="./"><span>{{ logo }}</span><span><b>{{ biz.name }}</b><small>{{ biz.tagline }}</small></span></a>
+<nav class="main" aria-label="Main"><a href="{{ B }}#services">{{ ui.nav_services }}</a>{% if menu_page %}<a href="{{ menu_page }}">{{ menu.nav_label }}</a>{% endif %}<a href="{{ feature_page }}">{{ feat.nav_label }}</a><a href="{{ B }}#process">{{ ui.nav_process }}</a><a href="{{ B }}#reviews">{{ ui.nav_reviews }}</a><a href="{{ B }}#area">{{ ui.nav_area }}</a><a href="{{ B }}#faq">{{ ui.nav_faq }}</a></nav>
+<a class="hcall" href="{{ tel }}"><small>{{ ui.call_label }}</small> {{ biz.phone }}</a>
+<a class="btn sm hreq" href="estimate.html">{{ ui.cta_short }}</a>
+<details class="menu"><summary aria-label="Menu">Menu</summary><nav class="drop" aria-label="Site menu"><a href="{{ B }}#services">{{ ui.nav_services }}</a>{% if menu_page %}<a href="{{ menu_page }}">{{ menu.nav_label }}</a>{% endif %}<a href="{{ feature_page }}">{{ feat.menu_label or feat.nav_label }}</a><a href="{{ B }}#why">{{ home.why.label }}</a><a href="{{ B }}#process">{{ ui.nav_process }}</a><a href="{{ B }}#reviews">{{ ui.nav_reviews }}</a><a href="{{ B }}#area">{{ ui.nav_area }}</a><a href="{{ B }}#faq">{{ ui.nav_faq }}</a><a href="estimate.html">{{ ui.cta_short }}</a></nav></details>
+</div></header>

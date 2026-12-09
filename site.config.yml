@@ -1,0 +1,469 @@
+# =====================================================================================
+#  SITE.CONFIG.YML  -  the ONE file you edit to make this website yours.
+# =====================================================================================
+#  1. Change the text after each colon.   2. Swap the pictures in /photos (same file names, or
+#  update the paths below).   3. Save, push to GitHub, and the site rebuilds in about a minute.
+#
+#  Rules of thumb
+#   * Keep the indentation (the spaces at the start of each line) exactly as it is.
+#   * Wrap text in "quotes" if it contains a colon (:) or starts with a symbol.
+#   * Lines starting with # are notes to you. They never show on the site.
+#   * You can write {phone}, {email}, {company}, {short}, {city}, {region}, {state}, {street}
+#     and {hours} inside any text.
+#     They are replaced with the values from the "business" section, so you only type them once.
+#   * Text can contain a link like [words to click](page.html). A blank line starts a new paragraph
+#     (use "text: |-" instead of "text: >-" for a field that needs one).
+#   * To add a service, review, FAQ or town, copy one "- " item and edit the copy.
+#   * No prices are shown anywhere on this template. Add your own only if the client asks.
+# =====================================================================================
+
+# ---------- 1. SITE SETTINGS ----------------------------------------------------------
+site:
+  # The public web address of the finished site, with https:// and a final slash.
+  url: https://martialsystems.github.io/veterinarian-demo/
+  # true  = shows "demo / fictional company" notices (for sales demos).
+  # false = a real client site: removes every demo notice.
+  demo: true
+  # Where the quote form sends requests. Leave "" and the form only shows a confirmation.
+  # Works with any form service that accepts a normal form post and returns JSON
+  # (for example Formspree or Web3Forms): paste the endpoint address they give you.
+  form_endpoint: ""
+  # Extra hidden fields some form services need, like  access_key: "your-key". Usually empty.
+  form_extra_fields: {}
+  # Show "Site by Martial Web Studios" in the footer of a real (demo: false) site.
+  show_credit: true
+
+# ---------- 2. BUSINESS ---------------------------------------------------------------
+business:
+  name: Maple Hollow Veterinary Clinic
+  tagline: "{city}, {region} · caring for pets since 2005" # small line under the name in the header
+  short_name: Maple Hollow                                # short form used inside sentences
+  trade: veterinary clinic                            # used in demo notices and the privacy page
+  schema_type: VeterinaryCare                         # for Google. Leave as is.
+  phone: (802) 555-0163                               # 10 digits; every call button uses it
+  email: frontdesk@maplehollowvet.example
+  license: Licensed veterinarians · Fear-free handling # optional footer line, or ""
+  disclaimer: "We can't diagnose a pet or give medical advice through this website or the chat helper. If your pet is in distress, call us right away, or go to the nearest emergency animal hospital if we are closed." # optional notice shown above the form and at the bottom of every page, or ""
+  disclaimer_label: Please note                      # bold label in front of the notice
+  address:
+    street: 46 Mill Pond Road
+    city: Aldermoor
+    state: VT
+    state_full: Vermont                              # written out, used in titles
+    zip: "05000"
+  hours:                                              # one line per day or group of days
+    - days: Mon – Fri
+      time: 8:00 AM – 6:00 PM
+    - days: Sat
+      time: 8:00 AM – 1:00 PM
+    - days: Sun
+      time: Closed
+  hours_note: Same-day sick visits are held each morning. When we're closed, our phone message lists the nearest emergency animal hospital.
+  social:                                             # delete a line you don't use, or leave url ""
+    - label: Facebook
+      url: ""
+    - label: Instagram
+      url: ""
+    - label: Google reviews
+      url: ""
+
+# ---------- 3. LOOK: colours and logo mark ---------------------------------------------
+theme:
+  primary: "#7c2d12"        # dark colour: header marks, dark bands, footer accents. Must be dark.
+  accent: "#0f766e"         # buttons and highlights. Must be dark enough for white text.
+  accent_light: "#99f6e4"   # accent used on dark backgrounds. Optional.
+  link: ""                  # text link colour. Leave "" to use a darker accent.
+  heading_font: rounded      # headline font: sans | serif | rounded (system fonts, nothing to download)
+  radius: 20                # corner rounding in pixels: 0 = square, up to 24 = very round
+
+logo:
+  icon: paw                 # tree | gable | house | hammer | wrench | drop | bolt | leaf | snowflake | flame | sparkle | cup | spine | paw | scissors | scales | chart
+
+# ---------- 4. BUTTON AND MENU WORDS ---------------------------------------------------
+labels:
+  nav_services: Care
+  nav_process: Your visit
+  nav_reviews: Reviews
+  nav_area: Visit us
+  nav_faq: FAQ
+  services_heading: Care for the whole family        # heading above the services
+  call_label: Call the clinic                         # tiny label above the phone number in the header
+  cta_short: Book a visit                             # header button, mobile bar, footer link
+  cta_long: Request an appointment                    # hero button
+  cta_request: Request an appointment                 # button in the bottom banner
+  cta_dock: Appointment                               # word on the floating contact bar
+  hours_heading: Clinic hours
+  address_label: "Clinic:"
+  faq_help: "Don't see yours? Call"
+
+# ---------- 5. HOME PAGE ---------------------------------------------------------------
+home:
+  search:                                             # what Google shows
+    title: "{company} | Veterinarian in {city}, {region}"
+    description: >-
+      Wellness exams, vaccines, dental care and same-day sick visits for dogs, cats and small pets in {city},
+      {region}. New patients welcome. Call {phone}.
+    share_text: "Friendly, unhurried veterinary care for dogs, cats and small pets in {city}, {region}."
+
+  hero:                                               # the first screen
+    layout: split                                     # split = text beside the photo, overlay = text over a full-width photo
+    eyebrow: "Veterinary clinic · {city}, {region}"
+    headline: Gentle care for the pets who count on you.
+    intro: >-
+      A small, friendly clinic with calm exam rooms and time to answer your questions. We care for dogs, cats
+      and small pets, from the first puppy visit to the golden years.
+    highlights:                                       # three short proof points
+      - Calm, low-stress handling
+      - Same-day sick visits
+      - New patients welcome
+    photo: /photos/hero.jpg
+    photo_description: >-
+      Bright, calm veterinary waiting room with a long cushioned bench, a soft round pet bed on the floor,
+      potted plants and a large window with trees outside
+    photo_caption: Our waiting room
+
+  at_a_glance:                                        # the strip under the hero (4 items)
+    - title: Same-day sick visits
+      detail: Held each morning
+    - title: Low-stress handling
+      detail: Slow, calm and kind
+    - title: Dogs, cats and small pets
+      detail: Puppy to senior
+    - title: Clear plans
+      detail: Written before we start
+  services:
+    intro: >-
+      Preventive care, treatment and the in-between questions, all under one roof. Every visit starts with
+      listening to you and getting to know your pet.
+    items:                                            # each service has a photo; the last card can link to the extra page (section 6)
+      - title: Wellness exams
+        text: >-
+          A nose-to-tail check, a talk about diet, weight, behavior and activity, and a plan for the year ahead.
+          Regular exams help us notice small changes early.
+        photo: /photos/exam.jpg
+        photo_description: Golden retriever sitting calmly on a stainless steel exam table beside a stethoscope in a clean exam room
+        anchor: wellness
+      - title: Cats
+        text: >-
+          Quiet appointments for cats, with carrier tips, separate waiting space and extra patience.
+          Many cats are happier when the visit is calm and short.
+        photo: /photos/cat.jpg
+        photo_description: Tabby cat looking out from an open gray plastic carrier on a clinic floor
+        anchor: cats
+      - title: Vaccines and prevention
+        text: >-
+          Vaccines chosen for your pet's age, lifestyle and where you live, plus parasite prevention and
+          microchipping. We explain what each one protects against.
+        photo: /photos/vaccine.jpg
+        photo_description: Stainless steel tray with a small glass vial, a capped syringe and folded gauze
+        anchor: vaccines
+      - title: Dental care
+        text: >-
+          Dental checks at every exam, with advice on brushing at home. When a cleaning is needed, we walk you
+          through what to expect.
+        photo: /photos/dental.jpg
+        photo_description: Pet toothbrush, a plain white toothpaste tube and a blue rubber chew toy on a white counter
+        anchor: dental
+      - title: Sick and urgent care
+        text: |-
+          Limping, vomiting, a swollen paw, or just not acting like themselves? We hold same-day slots each morning.
+
+          [See when to call us right away](urgent-care.html)
+        photo: /photos/urgent.jpg
+        photo_description: Clean treatment area with a stainless steel table, an overhead light, glass-front cabinets and a bank of steel kennels
+        anchor: urgent
+    last_card:
+      title: New to the area, or a new pet?
+      text: >-
+        Tell us about your pet and what you'd like help with. We'll find the right first appointment and
+        ask for their records from your last clinic.
+      button: Request an appointment
+
+  band:                                               # the dark call-to-action band
+    label: New puppy or kitten?
+    headline: Start them off right with a first visit.
+    text: >-
+      The first few months set the pattern for a lifetime. We'll check your new family member, plan vaccines and
+      prevention, and answer every question, even the small ones.
+    button: See what's included
+    photo: /photos/band.jpg
+    photo_description: >-
+      Sleeping puppy and sleeping kitten curled up together on a cream blanket
+
+  why:
+    label: Why {short}
+    headline: A clinic where your pet is a patient, not a number.
+    text: >-
+      We opened in {city} in 2005 as a two-room practice. We're bigger now, but we still run on the same idea:
+      take the time, explain clearly and treat every pet as if they were our own.
+    points:
+      - title: Low-stress handling
+        text: >-
+          Calm voices, treats and patience. We go at your pet's pace so visits feel safer for everyone.
+      - title: Time to talk
+        text: >-
+          Appointments leave room for your questions. You'll leave knowing what we found and what we suggest.
+      - title: Plans in writing
+        text: >-
+          Recommendations come with a written plan, so you can decide what makes sense for your pet and your family.
+      - title: Same-day sick visits
+        text: >-
+          We hold slots each morning for pets that can't wait, so you're not left worrying until next week.
+  process:
+    headline: What a visit looks like
+    steps:
+      - title: Request an appointment
+        text: >-
+          Call or use the form. Tell us about your pet and what you'd like help with.
+      - title: We ask for records
+        text: >-
+          If your pet has been seen elsewhere, we'll request the records, so we have the full picture.
+      - title: Check-in and exam
+        text: >-
+          We'll ask about your pet's habits and health, then do a gentle, thorough exam with you in the room.
+      - title: A plan you understand
+        text: >-
+          We explain our findings and your options, in writing, and you choose what's next.
+      - title: Follow-up
+        text: >-
+          We check in after procedures, send reminders for vaccines and are a phone call away when you have questions.
+  reviews:
+    headline: What pet owners say
+    note: >-
+      Sample reviews written for this demo. A live site would show real reviews
+      with a link to where they were posted.
+    items:
+      - quote: >-
+          Our dog hates the vet, but here she walks in wagging. They take it slow, use lots of treats and explain
+          everything. We wouldn't go anywhere else.
+        name: Jenna and Tom R.
+        town: Aldermoor
+        job: wellness exam
+      - quote: >-
+          Our cat went off her food on a Tuesday morning and they saw her that same day. Calm, kind, and they called to
+          check on her that evening.
+        name: Ruth A.
+        town: Birch Landing
+        job: same-day visit
+      - quote: >-
+          Brought home a new puppy and left with a plan for vaccines, training questions answered and a folder of
+          notes. Felt prepared and not rushed.
+        name: Dev K.
+        town: Pennywhistle
+        job: puppy first visit
+  service_area:
+    headline: "{city} and the surrounding towns"
+    text: >-
+      Pet owners visit us from across the valley. We have free parking, a ramp at the door and a separate quiet
+      entrance for cats and nervous pets.
+    towns:
+      - Aldermoor
+      - Birch Landing
+      - Pennywhistle
+      - Fox Hill
+      - Wren Falls
+      - North Lisle
+      - Cedar Crossing
+      - Hobb's Ferry
+      - Stillwater Green
+      - Somewhere else
+  faq:
+    headline: Questions pet owners ask us
+    items:
+      - question: Do you take new patients?
+        answer: >-
+          Yes. Send a request and tell us about your pet. We'll ask for their records from your last clinic and find
+          a first appointment.
+      - question: Do you see sick pets the same day?
+        answer: >-
+          We hold same-day slots each morning. Call as early as you can. If it's a true emergency or we're closed,
+          go to the nearest emergency animal hospital. See [urgent care](urgent-care.html).
+      - question: Which animals do you treat?
+        answer: >-
+          Dogs, cats and small pets like rabbits and guinea pigs. For birds, reptiles and other exotics, call first
+          so we can tell you if we're the right fit.
+      - question: Can you tell me what's wrong over the phone?
+        answer: >-
+          We can tell you whether your pet should be seen and how soon, but we can't diagnose over the phone or
+          through this website.
+      - question: What should I bring?
+        answer: >-
+          Any records, a list of medications and food, and a stool sample if we've asked. Cats should come in a carrier,
+          and dogs on a leash.
+      - question: My pet gets anxious at the vet. Can you help?
+        answer: >-
+          Yes. Tell us when you book. We can plan a quiet room, a slower start, treats and sometimes a short visit just to say hello.
+      - question: What if I can't reach you after hours?
+        answer: >-
+          Our phone message lists the nearest emergency animal hospital. If your pet is in distress, don't wait.
+  bottom_banner:
+    headline: Ready to book a visit?
+    text: >-
+      Send a request and we'll reply within one business day. Sick pet? Please call.
+
+# ---------- 6. EXTRA PAGE (the third page of the site) ---------------------------------
+# This page is linked from the menu and the dark band on the home page. Rewrite it
+# for any page that helps a customer get ready, like a checklist or a how-it-works page.
+feature:
+  slug: urgent-care                    # page address: yoursite/<this-name>.html
+  nav_label: Urgent care               # word in the top menu
+  menu_label: Urgent care guide
+  title: When your pet needs help now
+  meta_description: >-
+    Signs your pet needs urgent care, what to do first and how same-day visits work at {company} in {city}, {state}.
+  intro: >-
+    You know your pet best. If something seems wrong, trust that feeling and call us. Here's a plain guide to
+    what to do first and when to go straight to an emergency hospital.
+  call_button: Call
+  book_button: Request an appointment
+  checklist:
+    headline: What to do first
+    items:
+      - title: Stay calm and keep your pet comfortable
+        text: Move them somewhere quiet and safe. Hurt pets can bite or scratch even when they're gentle, so be careful.
+      - title: Call us right away
+        text: Describe what you're seeing. We'll tell you whether to come in now, wait for a morning slot, or head to an emergency hospital.
+      - title: Don't give human medicine
+        text: Many common human medicines, foods and plants are dangerous to pets. Ask us before giving anything.
+      - title: Bring what you can
+        text: Records, current medications, and the packaging of anything your pet may have eaten.
+      - title: Travel safely
+        text: Cats go in a carrier. Dogs go on a leash or in a crate. For a large or injured pet, ask someone to help you.
+    photo: /photos/urgent.jpg
+    photo_description: >-
+      Clean treatment area with a stainless steel table, an overhead light, glass-front cabinets and a bank of steel kennels
+    caption: Our treatment area, ready for same-day patients.
+  signs:
+    headline: Call right away, or go to an emergency hospital, if you see
+    intro: "These signs can mean a serious problem:"
+    items:
+      - Trouble breathing, or blue or very pale gums
+      - Collapse, seizures or sudden inability to stand
+      - Repeated vomiting, a swollen belly, or trying to vomit with nothing coming up
+      - Hit by a car, a fall or other serious injury
+      - Suspected poisoning, or eating something toxic or sharp
+    outro: >-
+      This list isn't complete. If you're worried, call. It's always better to ask than to wait.
+    photo: /photos/cat.jpg
+    photo_description: Tabby cat looking out from an open gray plastic carrier on a clinic floor
+    caption: Cats hide illness well, so changes in habits matter.
+  steps:
+    headline: How a same-day visit works
+    intro: Here's what happens when your pet can't wait.
+    items:
+      - title: You call us
+        text: A team member asks about your pet's symptoms and tells you what to do next.
+      - title: We hold a slot
+        text: If we have a same-day opening, we'll tell you when to arrive and what to bring.
+      - title: A veterinary exam
+        text: A veterinarian examines your pet and talks through what they find.
+      - title: Your options
+        text: We explain what we recommend and what the choices are, so you can decide with good information.
+      - title: Follow-up
+        text: We call to check in and let you know what to watch for at home.
+    note:
+      title: When we're closed or full
+      text: >-
+        If it's after hours or we can't fit your pet in, go to the nearest emergency animal hospital. Our phone message lists
+        it. In an emergency, don't wait for us to call back.
+
+# ---------- 7. REQUEST FORM PAGE ---------------------------------------------------------
+estimate:
+  title: Request an appointment
+  meta_description: >-
+    Request a visit for your dog, cat or small pet at {company} in {city}, {state}. New patients welcome. Call {phone}.
+  heading: Request an appointment
+  intro: >-
+    Tell us about your pet. The front desk will reply within one business day to find a time. If your pet is sick
+    today, please call us instead of using this form.
+  needs_legend: What would you like to book?
+  needs:                               # tap-to-choose options (value is what gets sent)
+    - Wellness exam
+    - Vaccines
+    - Sick or injured pet
+    - Dental care
+    - New puppy or kitten
+    - A question
+  selects:                             # up to two extra drop-down questions
+    - name: pet
+      label: Type of pet
+      options: [Dog, Cat, Rabbit or small pet, Bird or exotic, Other]
+    - name: age
+      label: Age
+      options: [Not sure, Puppy or kitten, Adult, Senior]
+  radios:                              # extra choose-one questions
+    - name: distress
+      legend: Is your pet in distress right now?
+      options: ["Yes", "No", Not sure]
+      default: "No"
+    - name: time
+      legend: Best time to reach you
+      options:
+        - Morning
+        - Afternoon
+        - {value: Evening, label: After 5 PM}
+        - {value: Any, label: Any time}
+      default: Any
+  note_label: Tell us about your pet
+  note_hint: For example "Biscuit is a two-year-old beagle who needs a yearly check-up and has been scratching her ears".
+  submit_label: Send request
+  done_title: Request received
+  done_text: Thanks. We have your request and will be in touch within one business day.
+  urgent:                              # the dark box beside the form
+    title: Pet in distress?
+    text: Please don't wait for a reply to this form. If your pet is having trouble breathing, has collapsed or has been poisoned, go straight to an emergency animal hospital. For anything else, call us.
+  next_steps:
+    - We reply within one business day.
+    - We ask for your pet's records, and find a time.
+    - You bring your pet in and we take it from there.
+  ask_address: false                 # false = leave the street address box off the form
+
+# ---------- 8. CHAT HELPER ---------------------------------------------------------------
+# The little chat button answers common questions from the text below (in demo mode, no AI,
+# nothing is sent anywhere). "k" = words a visitor might type, "a" = the answer,
+# "n" = optional follow-up question ("c: true" also offers to leave contact details).
+chat:
+  greeting: Hi! Ask about appointments, vaccines, dental care, same-day visits or our hours.
+  fallback: I'm not sure about that one. Leave your details below and the front desk will get back to you, or call {phone}.
+  leadAsk: Happy to help. Leave your name and a phone number or email below and the front desk will be in touch.
+  leadThanks: Thanks{name}! On the live site, your details would go to the front desk by email and someone would get back to you to set up a visit.
+  noItem: I don't see "{thing}" listed on this site, so I can't answer that. Leave your details below and the front desk will get back to you.
+  noItemGeneric: I don't see that on this site, but the front desk can answer it. Leave your details below and they'll get back to you.
+  contactIntro: The front desk will get back to you.
+  noteHint: Tell us about your pet and what you'd like to book. (300 characters max)
+  no_price: The site doesn't list prices. Leave your details below, or call the front desk, and they'll explain.
+  items:                               # answers about specific services
+    - k: [wellness, exam, checkup, check-up, annual, physical, yearly]
+      a: A wellness exam is a nose-to-tail check plus a talk about diet, weight and behavior. See [wellness exams](./#wellness).
+    - k: [cat, cats, kitten, feline, carrier]
+      a: We hold quiet cat appointments and have separate waiting space. See [cats](./#cats).
+    - k: [vaccine, vaccines, vaccination, shots, flea, tick, heartworm, microchip, prevention, parasite]
+      a: We choose vaccines for your pet's age and lifestyle, and offer parasite prevention and microchipping. See [vaccines and prevention](./#vaccines).
+    - k: [dental, teeth, tooth, cleaning, brushing, breath]
+      a: We check teeth at every exam and advise on brushing at home. See [dental care](./#dental).
+    - k: [sick, urgent, same-day, same day, vomit, vomiting, limp, limping, injured, poison, poisoned, bleeding]
+      a: We hold same-day slots each morning. For trouble breathing, collapse or poisoning, call us or go to an emergency animal hospital. See [urgent care](urgent-care.html).
+    - k: [new, puppy, new patient, records]
+      a: New patients are welcome. We'll ask for your pet's records from your last clinic. See [your visit](./#process).
+    - k: [appointment, book, schedule, request]
+      free: true
+      a: You can request an appointment on [the appointment page](estimate.html), and the front desk will reply within one business day.
+      contact: true
+  answers:                             # general answers; "priority: true" is checked first
+    - k: [hour, open, close, saturday, sunday, weekend, when]
+      a: "The clinic is open {hours}."
+      n: {q: "Want to request an appointment?", c: true}
+    - k: [price, cost, how much, expensive, rates, fee, fees, insurance]
+      a: The site doesn't list prices. Call the front desk and they can explain. See [the FAQ](./#faq).
+      n: {q: "Want the front desk to get back to you?", c: true}
+    - k: [emergency, after hours, after-hours, closed, overnight, "911"]
+      a: If your pet is in distress and we're closed, go to the nearest emergency animal hospital. Our phone message lists it.
+    - k: [diagnose, diagnosis, symptoms, medicine, medication, dose, advice]
+      a: We can't diagnose a pet or give medical advice through the website or chat. Please call the clinic.
+      n: {q: "Want the front desk to call you?", c: true}
+    - k: [area, where, parking, park, address, location, directions]
+      a: We're at {street}, {city}, with free parking and a ramp at the door. See [visit us](./#area).
+    - k: [phone, call, contact, email, text]
+      a: Call {phone}, or email {email}.
+    - k: [hi, hello, hey]
+      a: Hi! Looking to book a visit, or have a question about your pet?

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+{% include "_head.html" %}
+<title>Privacy | {{ biz.name }}</title>
+<meta name="description" content="How {{ biz.name }} handles information submitted through this website.">
+<link rel="canonical" href="{{ site.url }}privacy.html">
+<style>{% include "style.css" %}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+{% include "_header.html" %}
+<main id="main">
+<div class="page-h"><div class="wrap">
+<p class="crumb"><a href="./">Home</a></p>
+<h1>Privacy</h1>
+<p>{% if site.demo and not form.endpoint %}This is a demo site for a fictional company, so the short version is: it collects nothing.{% else %}How {{ biz.name }} handles what you send through this website.{% endif %}</p>
+</div></div>
+<div class="wrap pad"><div class="prose">
+<h2>The {{ ui.cta_short|lower }} form</h2>
+{% if site.demo and not form.endpoint %}<p>The form on the <a href="estimate.html">{{ ui.cta_short|lower }} page</a> checks your entries in your browser and shows a confirmation. Nothing you type is sent or stored anywhere.</p>
+{% else %}<p>When you send the form on the <a href="estimate.html">{{ ui.cta_short|lower }} page</a>, your name, phone number, town and whatever else you fill in go to our office so we can get back to you. We use it only to answer your request and do not sell it. To have it deleted, call <a href="{{ tel }}">{{ biz.phone }}</a> or email <a href="mailto:{{ biz.email }}">{{ biz.email }}</a>.</p>
+{% endif %}<h2>Cookies and tracking</h2>
+<p>The site sets no cookies and runs no analytics, ads or tracking scripts. The web host may keep standard server logs, such as IP addresses, for security.</p>
+{% if site.demo %}<h2>On a live site</h2>
+<p>A real {{ biz.trade }}'s policy would explain what the form collects, who in the office sees it, how long it's kept, and how to ask for it to be deleted.</p>
+{% endif %}</div></div>
+</main>
+{% include "_footer.html" %}
+</body>
+</html>

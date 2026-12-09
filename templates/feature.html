@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+{% include "_head.html" %}
+<title>{{ feat.title }} | {{ biz.name }}</title>
+<meta name="description" content="{{ feat.meta_description }}">
+<link rel="canonical" href="{{ site.url }}{{ feature_page }}">
+<style>{% include "style.css" %}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+{% include "_header.html" %}
+<main id="main">
+<div class="page-h"><div class="wrap">
+<p class="crumb"><a href="./">Home</a></p>
+<h1>{{ feat.title }}</h1>
+<p>{{ feat.intro }}</p>
+<div class="acts"><a class="btn" href="{{ tel }}">{{ feat.call_button }} {{ biz.phone }}</a><a class="btn ghost" href="estimate.html">{{ feat.book_button }}</a></div>
+</div></div>
+
+<section class="blk" aria-labelledby="first-h"><div class="wrap two">
+<div><h2 id="first-h">{{ feat.checklist.headline }}</h2>
+<ol class="check">
+{% for c in feat.checklist["items"] %}<li><h3>{{ c.title }}</h3><p>{{ c.text }}</p></li>
+{% endfor %}</ol></div>
+<figure class="photo">{{ img(feat.checklist.photo, "half", feat.checklist.photo_description) }}<figcaption>{{ feat.checklist.caption }}</figcaption></figure>
+</div></section>
+
+<section class="blk alt" aria-labelledby="signs-h"><div class="wrap two">
+<figure class="photo">{{ img(feat.signs.photo, "half", feat.signs.photo_description) }}<figcaption>{{ feat.signs.caption }}</figcaption></figure>
+<div><h2 id="signs-h">{{ feat.signs.headline }}</h2><p>{{ feat.signs.intro }}</p>
+<ul class="ticks">{% for t in feat.signs["items"] %}<li>{{ t }}</li>{% endfor %}</ul>
+<p>{{ feat.signs.outro }}</p></div>
+</div></section>
+
+<section class="blk" aria-labelledby="claim-h"><div class="wrap">
+<div class="head"><h2 id="claim-h">{{ feat.steps.headline }}</h2><p>{{ feat.steps.intro }}</p></div>
+<ol class="steps">
+{% for s in feat.steps["items"] %}<li><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>
+{% endfor %}</ol>
+<div class="note"><h3>{{ feat.steps.note.title }}</h3><p>{{ feat.steps.note.text }}</p></div>
+</div></section>
+{% include "_cta.html" %}
+</main>
+{% include "_footer.html" %}
+</body>
+</html>

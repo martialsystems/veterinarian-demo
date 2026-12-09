@@ -1,0 +1,8 @@
+{
+  "name": "veterinarian-demo-build",
+  "private": true,
+  "description": "Build-time tools only. Nothing here ships to the browser.",
+  "devDependencies": {
+    "html-minifier-terser": "7.2.0"
+  }
+}
